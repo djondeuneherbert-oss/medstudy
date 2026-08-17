@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MedStudy — Prototype</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;background:#f5f8fc;color:#14213d}
+button{font:inherit;cursor:pointer;border:0}.app{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#102a43;color:white;padding:24px 16px;position:fixed;top:0;bottom:0}
+.logo{font-size:25px;font-weight:800;margin:4px 10px 35px}.logo span{color:#2f80ed}
+.nav button{display:block;width:100%;text-align:left;background:transparent;color:#dbeafe;padding:13px 14px;border-radius:10px;margin:5px 0}
+.nav button.active,.nav button:hover{background:#1976ed;color:#fff}
+.main{margin-left:245px;width:calc(100% - 245px);padding:28px 34px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+.user{display:flex;align-items:center;gap:10px}.avatar{width:42px;height:42px;border-radius:50%;background:#dbeafe;display:grid;place-items:center;font-weight:bold;color:#1976ed}
+.hero{background:linear-gradient(120deg,#eaf4ff,#fff);border-radius:20px;padding:28px;margin-bottom:22px}
+.hero h1{margin:0 0 8px;font-size:30px}.hero p{color:#5b6b7d}.progress{height:10px;background:#dbe5ef;border-radius:10px;overflow:hidden;max-width:520px}.progress div{height:100%;width:68%;background:#1976ed}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:22px}.card{background:#fff;border:1px solid #e5edf5;border-radius:16px;padding:20px;box-shadow:0 5px 20px #1231 0.04}
+.stat b{display:block;font-size:28px;margin-top:8px;color:#1976ed}.section-title{display:flex;justify-content:space-between;align-items:center;margin:24px 0 14px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.module h3{margin:8px 0}.module p{color:#64748b;line-height:1.5}.tag{font-size:12px;font-weight:700;color:#1976ed}.btn{background:#1976ed;color:#fff;padding:10px 16px;border-radius:9px;margin-top:8px}.btn.green{background:#16a878}.btn.purple{background:#7655d8}
+.page{display:none}.page.active{display:block}
+.course-list{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.course h3{margin:5px 0}.bar{height:8px;background:#e5edf5;border-radius:8px}.bar div{height:100%;background:#1976ed;border-radius:8px}
+.qcm{margin-bottom:15px}.option{display:block;width:100%;padding:12px;text-align:left;background:#f7fafc;border:1px solid #e2e8f0;border-radius:9px;margin:8px 0}.option:hover{border-color:#1976ed;background:#eff6ff}
+@media(max-width:800px){.sidebar{width:70px;padding:18px 8px}.logo{font-size:0}.logo:before{content:"M";font-size:24px;color:#2f80ed}.nav button{font-size:0;text-align:center}.nav button:before{content:"•";font-size:22px}.main{margin-left:70px;width:calc(100% - 70px);padding:20px}.stats,.cards,.course-list{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="logo">Med<span>Study</span></div>
+  <nav class="nav">
+    <button class="active" onclick="showPage('home',this)">🏠 Accueil</button>
+    <button onclick="showPage('courses',this)">📚 Cours</button>
+    <button onclick="showPage('qcm',this)">🧠 QCM</button>
+    <button onclick="showPage('cases',this)">🩺 Cas cliniques</button>
+    <button onclick="showPage('progress',this)">📊 Ma progression</button>
+  </nav>
+</aside>
+
+<main class="main">
+<header>
+  <div><strong>MedStudy</strong><div style="color:#64748b;font-size:14px">Apprendre • S'entraîner • Progresser</div></div>
+  <div class="user"><span>Bonjour, étudiant 👋</span><div class="avatar">H</div></div>
+</header>
+
+<section id="home" class="page active">
+<div class="hero"><h1>Prêt pour ta séance d'étude ?</h1><p>Continue ton apprentissage là où tu t'es arrêté.</p><strong>Progression cette semaine : 68 %</strong><div class="progress" style="margin-top:10px"><div></div></div></div>
+<div class="stats">
+ <div class="card stat">QCM réalisés<b>128</b></div>
+ <div class="card stat">Cours étudiés<b>12</b></div>
+ <div class="card stat">Temps d'étude<b>18h 45m</b></div>
+</div>
+<div class="section-title"><h2>Continuer l'apprentissage</h2></div>
+<div class="cards">
+ <div class="card module"><span class="tag">COURS</span><h3>Physiologie cardiovasculaire</h3><p>Chapitre 3 : Le cœur</p><div class="bar"><div style="width:65%"></div></div><button class="btn" onclick="showPage('courses')">Continuer</button></div>
+ <div class="card module"><span class="tag">QCM</span><h3>Anatomie générale</h3><p>20 questions • Score 70 %</p><div class="bar"><div style="width:70%"></div></div><button class="btn green" onclick="showPage('qcm')">Continuer</button></div>
+ <div class="card module"><span class="tag">CAS CLINIQUE</span><h3>Douleur thoracique aiguë</h3><p>Cas clinique n°12</p><div class="bar"><div style="width:45%"></div></div><button class="btn purple" onclick="showPage('cases')">Continuer</button></div>
+</div>
+</section>
+
+<section id="courses" class="page">
+<h1>📚 Cours</h1><p style="color:#64748b">Choisis une matière pour commencer.</p>
+<div class="course-list">
+<div class="card course"><span class="tag">ANATOMIE</span><h3>Anatomie générale</h3><p>24 chapitres</p><button class="btn">Ouvrir le cours</button></div>
+<div class="card course"><span class="tag">PHYSIOLOGIE</span><h3>Physiologie</h3><p>18 chapitres</p><button class="btn">Ouvrir le cours</button></div>
+<div class="card course"><span class="tag">HISTOLOGIE</span><h3>Histologie</h3><p>12 chapitres</p><button class="btn">Ouvrir le cours</button></div>
+<div class="card course"><span class="tag">PHARMACOLOGIE</span><h3>Pharmacologie</h3><p>20 chapitres</p><button class="btn">Ouvrir le cours</button></div>
+</div>
+</section>
+
+<section id="qcm" class="page">
+<h1>🧠 QCM</h1><div class="card qcm"><span class="tag">QUESTION 5/20</span><h2>Quelle est la principale artère irriguant le membre supérieur ?</h2>
+<button class="option" onclick="answer(this,false)">A. Artère fémorale</button>
+<button class="option" onclick="answer(this,true)">B. Artère brachiale</button>
+<button class="option" onclick="answer(this,false)">C. Artère carotide</button>
+<button class="option" onclick="answer(this,false)">D. Artère poplitée</button>
+<div id="feedback" style="margin-top:14px;font-weight:600"></div></div>
+</section>
+
+<section id="cases" class="page">
+<h1>🩺 Cas cliniques</h1><div class="card"><span class="tag">CAS CLINIQUE N°12</span><h2>Douleur thoracique aiguë</h2><p>Un patient de 65 ans consulte pour une douleur thoracique brutale apparue il y a 45 minutes. L'objectif est d'identifier les éléments cliniques importants et de proposer les examens complémentaires pertinents.</p><button class="btn purple">Commencer le cas</button></div></section>
+
+<section id="progress" class="page">
+<h1>📊 Ma progression</h1><div class="stats"><div class="card stat">Score moyen<b>72 %</b></div><div class="card stat">Matières maîtrisées<b>8</b></div><div class="card stat">Jours actifs<b>6/7</b></div></div><div class="card"><h2>Matières à réviser</h2><p>💊 Pharmacologie — <b>45 %</b></p><p>🦠 Microbiologie — <b>52 %</b></p><p>🔬 Pathologie — <b>60 %</b></p></div></section>
+</main>
+</div>
+<script>
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+ if(btn) btn.classList.add('active');
+ window.scrollTo(0,0);
+}
+function answer(el,correct){
+ document.querySelectorAll('.option').forEach(o=>o.style.borderColor='#e2e8f0');
+ el.style.borderColor=correct?'#16a878':'#ef4444';
+ document.getElementById('feedback').textContent=correct?'✅ Bonne réponse ! L’artère brachiale est la principale artère du bras.':'❌ Réponse incorrecte. Relis l’anatomie artérielle du membre supérieur.';
+ document.getElementById('feedback').style.color=correct?'#16855f':'#c53030';
+}
+</script>
+</body>
+</html>
